@@ -31,6 +31,11 @@ class MiseAJourTest {
     assertTrue(v("7.9.9-ts9") < v("8.0.0-ts1"))
     // Dix après neuf, et non avant : une comparaison de texte se tromperait ici.
     assertTrue(v("7.1.4-ts9") < v("7.1.4-ts10"))
+    // Le même piège sur le correctif, et celui là est livré : le report du 2026-12-31
+    // fait passer les clients de 7.1.4 à 7.1.10. En texte, « 7.1.10 » est inférieur à
+    // « 7.1.4 », et aucune mise à jour ne serait proposée.
+    assertTrue(v("7.1.4-ts3") < v("7.1.10-ts1"))
+    assertTrue(v("7.1.9-ts9") < v("7.1.10-ts1"))
   }
 
   @Test
