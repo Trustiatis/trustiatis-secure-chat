@@ -1,7 +1,10 @@
-# README de l'amont, version v7.1.3
+# README de l'amont, version v7.1.10
 
-Ce fichier est le `README.md` de SimpleX Chat tel qu'il était au tag `v7.1.3`, commit
-`19889b1a0ee11b6071c41146b6549f46e2b5b6af`. Il est conservé ici parce que la greffe l'a
+Ce fichier est le `README.md` de SimpleX Chat tel qu'il était au tag `v7.1.10`. Il n'a
+pas été réécrit au report du 2026-12-31 : `git diff v7.1.3..v7.1.10 -- README.md` est
+vide, le texte de l'amont n'a pas bougé d'une ligne entre ces deux tags, et il est donc
+identique à celui du tag `v7.1.3`, commit `19889b1a0ee11b6071c41146b6549f46e2b5b6af`,
+d'où il avait été repris. Il est conservé ici parce que la greffe l'a
 remplacé à la racine par celui de Trustiatis Secure, et qu'il contient des informations
 utiles (instructions de compilation, liens, adresses des serveurs de la communauté) qui
 auraient été perdues sans trace.
