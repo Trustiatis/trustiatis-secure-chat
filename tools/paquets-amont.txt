@@ -28,7 +28,7 @@
 # « lien » est relatif à apps/multiplatform/build/links/, et ces noms ne sont pas libres :
 # Compose Desktop les compose lui même à partir du système et de l'architecture.
 
-linux-x86_64   linux-x86_64    linux-x64     simplex-desktop-ubuntu-22_04-x86_64.deb  9b0229bbc2698ad1e3d3e1d15e0afb8a755a7bdf426ca8e91c7b8b57a4f38488
-windows-x86_64 windows-x86_64  windows-x64   simplex-desktop-windows-x86_64.msi       3979dda4c44f67e7bfcb5c8fd2378537b72af6e7e3c73118344935a2e5c31b0b
-macos-aarch64  mac-aarch64     macos-arm64   simplex-desktop-macos-aarch64.dmg        d6aae0906b8adf9c18299cb795d7bd5ef79dd007d40ace37912cfb61d3617f7e
-macos-x86_64   mac-x86_64      macos-x64     simplex-desktop-macos-x86_64.dmg         5a972ff6aa0aa457c4f38324d6785abee7f10444b64de446078aaa520c622e75
+linux-x86_64   linux-x86_64    linux-x64     simplex-desktop-ubuntu-22_04-x86_64.deb  def4321ed6adf891415f7c660f2d282fef7a70bf9c70da118ebb92c4d748705f
+windows-x86_64 windows-x86_64  windows-x64   simplex-desktop-windows-x86_64.msi       a750260de75796027b6066ec0b9ad560768797fca875f056b80dc1db7982000b
+macos-aarch64  mac-aarch64     macos-arm64   simplex-desktop-macos-aarch64.dmg        e17d3989c81a004439ffea7c47a6c93e0e94ddba791190b919201c3a78e86127
+macos-x86_64   mac-x86_64      macos-x64     simplex-desktop-macos-x86_64.dmg         3d7c60b29275bd2705f155beb809ffa602fc1fea7bf4ef6cc21211f8974b6345

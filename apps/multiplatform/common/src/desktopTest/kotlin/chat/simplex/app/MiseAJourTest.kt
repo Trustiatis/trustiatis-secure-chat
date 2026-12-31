@@ -96,8 +96,8 @@ class MiseAJourTest {
     val codeAndroid = Regex("^android\\.version_code=(\\d+)$", RegexOption.MULTILINE)
       .find(props)?.groupValues?.get(1)?.toInt()
     assertNotNull(codeAndroid, "android.version_code introuvable")
-    // 396 est le compteur de la dernière version de l'amont reportée sans version
+    // 408 est le compteur de la dernière version de l'amont reportée sans version
     // Trustiatis par dessus. Chaque révision Trustiatis en consomme un.
-    assertEquals(396 + REVISION_TRUSTIATIS, codeAndroid)
+    assertEquals(408 + REVISION_TRUSTIATIS, codeAndroid)
   }
 }

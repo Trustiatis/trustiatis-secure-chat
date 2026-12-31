@@ -16,5 +16,5 @@
 #   curl -sS https://api.github.com/repos/simplex-chat/simplex-chat/releases/tags/<tag> \
 #     | python3 -c 'import json,sys; [print(a["name"], a.get("digest")) for a in json.load(sys.stdin)["assets"] if a["name"].endswith(".apk")]'
 #
-arm64-v8a     arm64-v8a     simplex-aarch64.apk   6339d21c530ebbd6e8bbab34d29a7de874f1c579ee3df7a5d360ff56f7b0df42
-armeabi-v7a   armeabi-v7a   simplex-armv7a.apk    6423f820f5fe770361c67100aafde45b54bdc9965f3d6d77a71ac5eade11884d
+arm64-v8a     arm64-v8a     simplex-aarch64.apk   8240ff68c2ee53fc87d198150000875d2b5167af8fa830ea3283de0fa1ccac62
+armeabi-v7a   armeabi-v7a   simplex-armv7a.apk    9ec054f5ac87a1f43f349322e69f62d9db93a289ee95c6fcd34ca9aaaba91c3a
