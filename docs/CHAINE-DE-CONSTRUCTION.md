@@ -881,3 +881,44 @@ Leçon de méthode, et c'est la vraie faute : le correctif précédent avait pos
 `StartupWMClass` dans l'entrée de bureau, qui traite le cas d'une fenêtre ouverte restée
 derrière. Il a été écrit sans avoir jamais reproduit la panne. Les `hs_err` étaient là
 depuis la veille.
+
+## 19. L'amont a corrigé la panne du chapitre 18 à la racine, et le rendu logiciel devient retirable
+
+Relevé au report de la v7.1.10, le 2026-12-31.
+
+Le commit `2dac6c659` de l'amont, « core: hide the symbols of the bundled zstd » (#8448),
+livré en v7.1.7, ajoute trois lignes à `cabal.project` :
+
+```
+package zstd
+    ghc-options: -optc-fvisibility=hidden -optc-DZSTDLIB_VISIBILITY= -optc-DZDICTLIB_VISIBILITY= -optc-DZSTDERRORLIB_VISIBILITY=
+```
+
+C'est la cause exacte du chapitre 18 traitée là où elle est : les symboles `ZSTD_*` du
+cœur Haskell ne sont plus exportés, donc ils ne s'interposent plus sur ceux que porte
+Skia. Nous héritons du correctif sans rien faire, puisque nous ne recompilons pas le cœur
+et que nous le prenons dans les paquets publiés par l'amont, désormais construits avec.
+
+**Mesure, par la méthode du chapitre 18 et sur le même cadre**, l'arbre extrait du paquet
+`7.1.10-ts1`, profil isolé par `XDG_DATA_HOME`, sans aucune variable d'environnement :
+
+| Essai | `java-options=-Dskiko.renderApi=SOFTWARE` | Résultat |
+|---|---|---|
+| 1 | retirée du `.cfg` | vivante à 70 s, fenêtre présente |
+| 2 | retirée du `.cfg` | vivante à 45 s, fenêtre présente |
+| 3 | retirée du `.cfg` | vivante à 45 s, fenêtre présente |
+
+Aucun `hs_err_pid*.log` produit. En novembre, le même arbre privé de la même ligne mourait
+à 3 s, trois fois sur trois.
+
+**Ce qui est décidé pour la 7.1.10-ts1 : la ligne reste.** Deux raisons, et aucune n'est la
+prudence pour la prudence. D'abord, un report de base et un changement de mode de rendu
+dans la même version rendraient indiscernables les causes d'une régression rapportée par un
+client. Ensuite, la panne de novembre ne s'est jamais montrée sur ce poste tant que la
+ligne y était : la mesure ci dessus vaut pour ce cadre, pas pour `ttt-stt-0003` ni
+`ttt-stt-0004`, où les signalements sont nés.
+
+**Ce qui reste à faire, pour une ts2 :** poser la 7.1.10-ts1 sur `ttt-stt-0004`, y retirer
+la ligne du `.cfg` de l'arbre installé, et refaire les trois essais. Si elle y vit, la
+ligne se retire de `paquet-deb-trustiatis.sh` et de son contrôle d'après construction, et
+les clients retrouvent le rendu GPU. Tant que cette mesure n'est pas faite, la ligne reste.
