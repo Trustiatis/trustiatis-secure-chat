@@ -38,9 +38,10 @@ CATALOGUES = RACINE / "apps/multiplatform/common/src/commonMain/moko-resources"
 # point. Notre « onboarding_first_network » faisait 101 caractères contre 58 à l'amont,
 # soit deux lignes de plus sur un téléphone.
 #
-# Budget de l'amont en v7.1.4, à ne pas dépasser : onboarding_be_free 24, base 29 et
-# fr 31 pour onboarding_private_and_secure, base 58 et fr 64 pour onboarding_first_network.
-# Toute reformulation de ces trois clés se vérifie contre ces nombres.
+# Budget de l'amont, à ne pas dépasser : onboarding_be_free 24, base 29 et fr 31 pour
+# onboarding_private_and_secure, base 58 et fr 64 pour onboarding_first_network. Toute
+# reformulation de ces trois clés se vérifie contre ces nombres. Mesuré en v7.1.4 et
+# revérifié au report de la v7.1.10 : les six longueurs n'ont pas bougé d'un caractère.
 TEXTES: dict[str, dict[str, str]] = {
     "base": {
         "app_name": "Trustiatis Secure",
@@ -158,11 +159,11 @@ TEXTES: dict[str, dict[str, str]] = {
 # catalogue de référence pour une clé absente.
 AJOUTS: dict[str, dict[str, str]] = {
     "base": {
-        "trustiatis_updates_from_portal": "Updates are published on the Trustiatis portal, downloads.trustiatis.com/trustiatis-secure. The application does not check for them by itself.",
+        "trustiatis_updates_from_portal": "Updates are published on the Trustiatis portal, downloads.trustiatis.com/trustiatis-secure. The application checks that portal, at most once a day, and invites you to update. It never installs anything by itself.",
         "trustiatis_non_affiliation": "Trustiatis Secure is an independent product published by Trustiatis, derived from the free software SimpleX Chat and compatible with the SimpleX network. It is not published, supported or endorsed by SimpleX Chat Ltd. SimpleX is a trademark of SimpleX Chat Ltd.",
     },
     "fr": {
-        "trustiatis_updates_from_portal": "Les mises à jour sont publiées sur le portail Trustiatis, downloads.trustiatis.com/trustiatis-secure. L\\'application ne les cherche pas d\\'elle même.",
+        "trustiatis_updates_from_portal": "Les mises à jour sont publiées sur le portail Trustiatis, downloads.trustiatis.com/trustiatis-secure. L\\'application interroge ce portail, au plus une fois par jour, et vous invite à mettre à jour. Elle n\\'installe jamais rien d\\'elle même.",
         "trustiatis_non_affiliation": "Trustiatis Secure est un produit indépendant édité par Trustiatis, dérivé du logiciel libre SimpleX Chat et compatible avec le réseau SimpleX. Il n\\'est ni édité, ni soutenu, ni approuvé par SimpleX Chat Ltd. « SimpleX » est une marque de SimpleX Chat Ltd.",
     },
 }
