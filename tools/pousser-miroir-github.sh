@@ -30,6 +30,7 @@ branches=(
   couche-trustiatis-initiale
   feature/android
   feature/branding
+  feature/amont-v7.1.10
   feature/desktop
   feature/distribution
   feature/ios
